@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a reproducible Forever Grudge problem
+title: "[Bug]: "
+labels: []
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Forever Grudge and game versions
+      placeholder: "Forever Grudge 0.1.0, Forever 1.60.1"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: What happened before the problem (a death, a warning, a group invite, a command)?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Diagnostic information or screenshot
+      description: Paste /fg problem and /fg selftest output and a Lua error if available. Remove player names you do not want to post.

@@ -1,0 +1,29 @@
+## Interface: 16001
+## Title: Forever Grudge
+## Author: Embertrail Addons
+## Notes: Remembers who killed you in world PvP and warns you about players on your watchlist.
+## Notes-deDE: Merkt sich, wer dich im Open-World-PvP getötet hat, und warnt vor Spielern auf deiner Liste.
+## Version: 0.1.0
+## X-License: All Rights Reserved
+## X-Website: https://github.com/embertrail-addons/ForeverGrudge
+## SavedVariables: ForeverGrudgeDB
+
+Core\Locale.lua
+Core\ErrorLog.lua
+Core\Safe.lua
+Core\Store.lua
+Core\Players.lua
+Core\Watchlist.lua
+Core\KillerGuess.lua
+Core\Deaths.lua
+Core\Stats.lua
+Core\Alerts.lua
+Core\Contacts.lua
+Core\Marks.lua
+Core\SelfTest.lua
+UI\AlertFrame.lua
+UI\Tooltip.lua
+UI\UnitMenu.lua
+UI\Window.lua
+Core\Commands.lua
+Core\Bootstrap.lua

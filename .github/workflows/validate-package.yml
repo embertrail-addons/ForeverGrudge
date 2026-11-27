@@ -1,0 +1,56 @@
+name: Validate and package
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fg-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Lua 5.1
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.1 lua-check
+      - name: Lint globals (luacheck)
+        run: luacheck Core UI
+      - name: Check globals from bytecode
+        run: lua5.1 scripts/check_globals.lua Core/*.lua UI/*.lua
+      - name: Test addon
+        run: lua5.1 tests/run.lua
+      - name: Test packaging
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Build installable ZIP
+        env:
+          BUILD_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          if [ -n "$BUILD_TAG" ]; then
+            if ! [[ "$BUILD_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "Only regular release tags are allowed." >&2
+              exit 1
+            fi
+            python3 scripts/package.py --tag "$BUILD_TAG"
+          else
+            python3 scripts/package.py
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ForeverGrudge-package
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 30

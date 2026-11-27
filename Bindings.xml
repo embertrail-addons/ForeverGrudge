@@ -1,0 +1,9 @@
+<Bindings>
+    <Binding name="FOREVERGRUDGE_TOGGLE" header="FOREVERGRUDGE" category="ADDONS">
+        ForeverGrudge_HandleBinding("toggle")
+    </Binding>
+    <Binding name="FOREVERGRUDGE_ADD" category="ADDONS">
+        ForeverGrudge_HandleBinding("add")
+    </Binding>
+    <Binding name="CLICK ForeverGrudgeTargetButton:LeftButton" category="ADDONS"/>
+</Bindings>
